@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nicolas Mohr | Performance & Tecnologia</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* =============================
+   RESET
+============================= */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:#0f0f0f;
+  color:white;
+  overflow-x:hidden;
+}
+
+/* =============================
+   DEGRADE ANIMADO GLOBAL
+============================= */
+body::before{
+  content:"";
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:linear-gradient(-45deg,#0f0f0f,#1a1a2e,#16213e,#0f3460);
+  background-size:400% 400%;
+  animation:gradient 15s ease infinite;
+  z-index:-1;
+}
+
+@keyframes gradient{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+/* =============================
+   NAVBAR
+============================= */
+nav{
+  position:fixed;
+  width:100%;
+  padding:20px 10%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  backdrop-filter:blur(10px);
+  background:rgba(0,0,0,0.4);
+  z-index:999;
+}
+
+nav h2{
+  font-weight:800;
+  letter-spacing:2px;
+}
+
+nav a{
+  color:white;
+  text-decoration:none;
+  margin-left:30px;
+  transition:0.3s;
+}
+
+nav a:hover{
+  color:#00f5d4;
+}
+
+/* =============================
+   HERO
+============================= */
+.hero{
+  height:100vh;
+  background:url("hero.jpg") center/cover no-repeat fixed;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  position:relative;
+}
+
+.hero::after{
+  content:"";
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:linear-gradient(to top,rgba(0,0,0,0.9),rgba(0,0,0,0.3));
+}
+
+.hero-content{
+  position:relative;
+  z-index:2;
+  animation:fadeIn 2s ease;
+}
+
+.hero h1{
+  font-size:3.5rem;
+  font-weight:800;
+}
+
+.hero span{
+  color:#00f5d4;
+}
+
+.hero p{
+  margin-top:15px;
+  font-size:1.2rem;
+  opacity:0.9;
+}
+
+/* =============================
+   SOBRE
+============================= */
+.section{
+  padding:120px 10%;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.section img{
+  width:380px;
+  border-radius:20px;
+  box-shadow:0 0 40px rgba(0,255,212,0.2);
+}
+
+.glass{
+  background:rgba(255,255,255,0.05);
+  padding:40px;
+  border-radius:20px;
+  backdrop-filter:blur(10px);
+  max-width:600px;
+  box-shadow:0 0 30px rgba(0,0,0,0.3);
+}
+
+.glass h2{
+  margin-bottom:20px;
+  font-size:2rem;
+  color:#00f5d4;
+}
+
+.glass p{
+  line-height:1.8;
+  opacity:0.9;
+}
+
+/* =============================
+   FUTEBOL SECTION
+============================= */
+.futebol{
+  height:70vh;
+  background:url("campo.jpg") center/cover no-repeat fixed;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  position:relative;
+}
+
+.futebol::after{
+  content:"";
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.7);
+}
+
+.futebol h2{
+  position:relative;
+  z-index:2;
+  font-size:3rem;
+  font-weight:800;
+}
+
+/* =============================
+   HABILIDADES
+============================= */
+.skills{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:30px;
+  padding:100px 10%;
+}
+
+.card{
+  padding:30px;
+  border-radius:20px;
+  background:linear-gradient(145deg,#111,#1a1a1a);
+  transition:0.4s;
+  text-align:center;
+}
+
+.card:hover{
+  transform:translateY(-10px);
+  box-shadow:0 0 25px #00f5d4;
+}
+
+.card h3{
+  margin-bottom:15px;
+  color:#00f5d4;
+}
+
+/* =============================
+   FOOTER
+============================= */
+footer{
+  padding:40px;
+  text-align:center;
+  background:#000;
+  opacity:0.8;
+}
+
+/* =============================
+   ANIMAÇÕES
+============================= */
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(30px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+/* =============================
+   RESPONSIVO
+============================= */
+@media(max-width:900px){
+  .section{
+    flex-direction:column;
+    text-align:center;
+  }
+
+  .section img{
+    margin-bottom:40px;
+  }
+
+  .hero h1{
+    font-size:2.5rem;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<nav>
+  <h2>NM</h2>
+  <div>
+    <a href="#sobre">Sobre</a>
+    <a href="#skills">Skills</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>Nicolas <span>Mohr</span></h1>
+    <p>Alta Performance • Futebol • Tecnologia • Fé</p>
+  </div>
+</section>
+
+<section id="sobre" class="section">
+  <img src="atleta.png" alt="Nicolas">
+  <div class="glass">
+    <h2>Quem sou eu</h2>
+    <p>
+      Tenho 20 anos, sou apaixonado por performance humana, tecnologia e desenvolvimento pessoal.
+      Ex-jogador de futebol, hoje foco em alta performance física e mental.
+      Estudo automação com Inteligência Artificial, engenharia de software
+      e quero unir tecnologia com o mundo fitness.
+      Meu objetivo é construir uma carreira como preparador físico,
+      criador de conteúdo e empreendedor digital.
+    </p>
+  </div>
+</section>
+
+<section class="futebol">
+  <h2>Foco. Disciplina. Evolução.</h2>
+</section>
+
+<section id="skills" class="skills">
+  <div class="card">
+    <h3>Alta Performance</h3>
+    <p>Treinos estratégicos, disciplina, mentalidade forte e consistência.</p>
+  </div>
+
+  <div class="card">
+    <h3>Tecnologia & IA</h3>
+    <p>Automação inteligente, agentes de IA e engenharia de software.</p>
+  </div>
+
+  <div class="card">
+    <h3>Marketing Digital</h3>
+    <p>Construção de autoridade, vendas online e posicionamento estratégico.</p>
+  </div>
+
+  <div class="card">
+    <h3>Visão de Futuro</h3>
+    <p>Unir futebol, performance física e tecnologia em um ecossistema digital.</p>
+  </div>
+</section>
+
+<footer>
+  © 2026 Nicolas Mohr • Construindo evolução diária
+</footer>
+
+<script>
+
+// Efeito reveal ao rolar
+const cards = document.querySelectorAll(".card");
+
+window.addEventListener("scroll",()=>{
+  cards.forEach(card=>{
+    const top = card.getBoundingClientRect().top;
+    if(top < window.innerHeight - 100){
+      card.style.opacity = "1";
+      card.style.transform = "translateY(0)";
+    }
+  });
+});
+
+cards.forEach(card=>{
+  card.style.opacity="0";
+  card.style.transform="translateY(40px)";
+  card.style.transition="0.6s ease";
+});
+
+</script>
+
+</body>
+</html>
